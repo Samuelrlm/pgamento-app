@@ -1,5 +1,6 @@
 import { GoShieldCheck } from "react-icons/go";
 import PaymentForm from "./components/PaymentForm";
+import CreditCard from "./components/CreditCard";
 
 export default function App(){
   return (
@@ -24,6 +25,12 @@ export default function App(){
               </p>
             </div>
             <PaymentForm />
+          </div>
+        </div>
+
+        <div className="w-[50%] flex items-center justify-center p-12 bg-[#0F131C]">
+          <div className="w-full max-w-lg">
+            <CreditCard />
           </div>
         </div>
       </div>
