@@ -7,7 +7,17 @@ import { IoFlashOutline } from "react-icons/io5";
 import { GoShieldCheck } from "react-icons/go";
 
 
-export default function PaymentForm(){
+export default function PaymentForm({ 
+    handlePay,
+    setName,
+    setNumber,
+    setExpiration,
+    setCvv,
+    name,
+    number,
+    expiration,
+    cvv
+}){
     const icons = [
         {
             icon: <LuLock />,
@@ -23,9 +33,45 @@ export default function PaymentForm(){
         }
     ]
 
+    function formatNumber(value){
+        const format = value
+                        .replace(/\D/g, "") //remove todos os caracteres não numéricos
+                        .slice(0, 16) //limita a 16 caracteres
+                        .replace(/(.{4})/g, "$1 ") //separa em grupos de 4 caracteres
+                        .trim()
+
+        setNumber(format)
+    }
+
+    function formatExpiration(event){
+        const value = event.target.value.replace(/\//g, "") //remove todas as barras
+
+        if(value.length > 4) return;
+        
+        const v = value.replace(/\s+/g, "").replace(/[^0-9]/gi, "")
+
+        if(v.length > 2){
+            setExpiration(v.substring(0, 2) + "/" + v.substring(2, 4))
+            return
+        }
+
+        setExpiration(v)
+    }
+
+    function formatCvv(event){
+        //remove todos os caracteres não numéricos
+        const value = event.target.value.replace(/\D/g, "")
+
+        if(value.length > 3) return;
+
+        setCvv(value)
+    }
+
     return (
         <form className="space-y-6">
             <CustomInput
+                value={number}
+                onChange={(event) => formatNumber(event.target.value)}
                 label="Número do cartão"
                 type="text"
                 placeholder="0000 0000 0000 0000"
@@ -33,6 +79,8 @@ export default function PaymentForm(){
             />
 
             <CustomInput
+                value={name}
+                onChange={(event) => setName(event.target.value)}
                 label="Nome do titular"
                 type="text"
                 placeholder="COMO APARECE NO CARTÃO"
@@ -40,12 +88,16 @@ export default function PaymentForm(){
 
             <div className="grid grid-cols-2 gap-4">
                 <CustomInput
+                    onChange={formatExpiration}
+                    value={expiration}
                     label="Validade"
                     type="text"
                     placeholder="MM/AA"
                 />
 
                 <CustomInput
+                    value={cvv}
+                    onChange={formatCvv}
                     label="CVV"
                     type="text"
                     placeholder="•••"
@@ -53,7 +105,7 @@ export default function PaymentForm(){
                 />
             </div>
 
-            <CustomButton>
+            <CustomButton onClick={handlePay}>
                 <LuLockKeyhole />
                 Pagar agora
             </CustomButton>
